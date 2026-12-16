@@ -19,7 +19,6 @@ import {
   RefreshCw,
   Info,
   Files,
-  ShieldCheck,
 } from 'lucide-react'
 
 const documentTypes = [
@@ -85,20 +84,13 @@ function DocumentUpload({ documents, setDocuments }) {
   const [errors, setErrors] = useState({})
   const [dragging, setDragging] = useState(null)
 
-  const steps = [
-    'Notification',
-    'Documents',
-    'Verification',
-    'Report',
-  ]
+
 
   const uploadedCount = documentTypes.filter(
     (type) => documents[type.name]
   ).length
 
-  const progress = Math.round(
-    (uploadedCount / documentTypes.length) * 100
-  )
+    
 
   const setFileError = (name, message) => {
     setErrors((previous) => ({
@@ -112,7 +104,20 @@ function DocumentUpload({ documents, setDocuments }) {
 
     setFileError(type.name, '')
 
-    if (!type.formats.includes(file.type)) {
+    const extension = file.name
+  .split('.')
+  .pop()
+  .toLowerCase()
+
+const allowedExtensions = type.accept
+  .split(',')
+  .map((ext) => ext.trim().replace('.', ''))
+
+const isValidFormat =
+  type.formats.includes(file.type) ||
+  (!file.type && allowedExtensions.includes(extension))
+
+if (!isValidFormat) {
       setFileError(
         type.name,
         `Invalid format. Accepted formats: ${type.formatLabel}.`
@@ -204,56 +209,6 @@ function DocumentUpload({ documents, setDocuments }) {
 
       </section>
 
-      {/* Progress Tracker */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-
-        <div className="grid grid-cols-4 gap-2">
-
-          {steps.map((step, index) => (
-
-            <div key={step} className="relative text-center">
-
-              {index < steps.length - 1 && (
-                <div
-                  className={`absolute left-[60%] top-5 h-0.5 w-[80%] ${
-                    index === 0
-                      ? 'bg-teal-500'
-                      : 'bg-slate-200'
-                  }`}
-                />
-              )}
-
-              <div
-                className={`relative z-10 mx-auto flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold ${
-                  index === 0
-                    ? 'bg-teal-100 text-teal-700'
-                    : index === 1
-                    ? 'bg-teal-600 text-white shadow-md'
-                    : 'bg-slate-100 text-slate-400'
-                }`}
-              >
-                {index === 0
-                  ? <CheckCircle2 size={21} />
-                  : index + 1}
-              </div>
-
-              <p
-                className={`mt-3 text-xs font-semibold ${
-                  index <= 1
-                    ? 'text-teal-700'
-                    : 'text-slate-400'
-                }`}
-              >
-                {step}
-              </p>
-
-            </div>
-
-          ))}
-
-        </div>
-
-      </section>
 
       {/* Main Content */}
       <section className="grid items-start gap-6 xl:grid-cols-3">
@@ -484,11 +439,10 @@ function DocumentUpload({ documents, setDocuments }) {
                 </h3>
 
                 <p className="mt-1 text-xs leading-6 text-blue-800">
-                  Not every application requires all six document
-                  categories. Actual mandatory requirements will be
-                  identified from the official notification after
-                  AI integration.
-                </p>
+  Upload only the documents relevant to your application.
+  Document requirements may vary according to the
+  official notification and your eligibility category.
+</p>
 
               </div>
 
@@ -502,7 +456,7 @@ function DocumentUpload({ documents, setDocuments }) {
                 className="flex items-center gap-2 rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-100"
               >
                 <ArrowLeft size={18} />
-                Back
+Back to Notification
               </button>
 
               <button
@@ -538,42 +492,21 @@ function DocumentUpload({ documents, setDocuments }) {
               Track the document categories you have selected.
             </p>
 
-            <div className="mt-6 flex items-end justify-between">
+          <div className="mt-6 rounded-xl bg-teal-50 p-5">
 
-              <span className="text-4xl font-bold text-slate-900">
-                {uploadedCount}
-                <span className="text-lg text-slate-400">
-                  /{documentTypes.length}
-                </span>
-              </span>
+  <span className="text-4xl font-bold text-teal-700">
+    {uploadedCount}
+  </span>
 
-              <span className="text-sm font-bold text-teal-700">
-                {progress}%
-              </span>
+  <p className="mt-2 text-sm font-semibold text-teal-800">
+    Documents Selected
+  </p>
 
-            </div>
+  <p className="mt-1 text-xs leading-5 text-slate-500">
+    Select documents relevant to your application.
+  </p>
 
-            {/* Progress Bar */}
-            <div
-              role="progressbar"
-              aria-label="Document categories selected"
-              aria-valuenow={progress}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              className="mt-4 h-2.5 overflow-hidden rounded-full bg-slate-100"
-            >
-
-              <div
-                className="h-full rounded-full bg-teal-500 transition-all duration-500"
-                style={{ width: `${progress}%` }}
-              />
-
-            </div>
-
-            <p className="mt-3 text-[11px] leading-5 text-slate-400">
-              This indicates upload coverage, not application
-              eligibility or verification accuracy.
-            </p>
+</div>
 
             {/* Document Checklist */}
             <div className="mt-6 space-y-4">
@@ -661,25 +594,7 @@ function DocumentUpload({ documents, setDocuments }) {
 
           </div>
 
-          {/* Privacy Information */}
-          <div className="rounded-2xl bg-gradient-to-br from-blue-950 to-teal-800 p-6 text-white">
-
-            <ShieldCheck
-              size={30}
-              className="text-teal-300"
-            />
-
-            <h3 className="mt-4 text-base font-bold">
-              Local Document Selection
-            </h3>
-
-            <p className="mt-3 text-xs leading-6 text-blue-100">
-              In this frontend preview, selected documents remain
-              in your browser session. No documents are currently
-              transmitted to a backend server.
-            </p>
-
-          </div>
+         
 
         </div>
 

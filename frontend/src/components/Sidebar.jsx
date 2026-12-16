@@ -11,166 +11,283 @@ import {
   ScanLine,
   ChevronRight,
   UserRound,
+  X,
 } from 'lucide-react'
 
 const menuItems = [
-  { label: 'Dashboard', path: '/', icon: LayoutDashboard },
-  { label: 'Notification', path: '/notification', icon: FileText },
-  { label: 'Documents', path: '/documents', icon: Upload },
-  { label: 'Verification', path: '/verification', icon: ShieldCheck },
-  { label: 'Reports', path: '/reports', icon: ClipboardList },
+  {
+    label: 'Dashboard',
+    path: '/dashboard',
+    icon: LayoutDashboard,
+  },
+  {
+    label: 'Notification',
+    path: '/notification',
+    icon: FileText,
+  },
+  {
+    label: 'Documents',
+    path: '/documents',
+    icon: Upload,
+  },
+  {
+    label: 'Verification',
+    path: '/verification',
+    icon: ShieldCheck,
+  },
+  {
+    label: 'Reports',
+    path: '/reports',
+    icon: ClipboardList,
+  },
 ]
 
-function Sidebar() {
+const preferenceItems = [
+  {
+    label: 'Settings',
+    path: '/settings',
+    icon: Settings,
+  },
+  {
+    label: 'Help & Support',
+    path: '/help',
+    icon: HelpCircle,
+  },
+]
+
+function Sidebar({ user, isOpen, onClose }) {
   return (
-    <aside className="fixed left-0 top-0 z-40 flex h-screen w-64 flex-col overflow-y-auto bg-[#0b1730] px-4 py-6 text-white">
+    <>
 
-      {/* Brand */}
-      <div className="mb-10 px-2">
+      {/* MOBILE BACKGROUND OVERLAY */}
 
-        <div className="flex items-center gap-3">
+      {isOpen && (
+        <button
+          type="button"
+          aria-label="Close sidebar"
+          onClick={onClose}
+          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm lg:hidden"
+        />
+      )}
 
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-400 text-blue-950">
-            <ScanLine size={26} strokeWidth={2.2} />
-          </div>
+      {/* SIDEBAR */}
 
-          <div>
-            <h1 className="text-base font-extrabold tracking-tight">
-              ONE PAGE
-              <span className="text-teal-400"> SHORT</span>
-            </h1>
+      <aside
+        className={`fixed left-0 top-0 z-50 flex h-dvh w-64 flex-col overflow-y-auto bg-[#0b1730] px-4 py-6 text-white transition-transform duration-300 lg:visible lg:translate-x-0 ${
+          isOpen
+            ? 'visible translate-x-0'
+            : 'invisible -translate-x-full'
+        }`}
+      >
 
-            <p className="mt-1 text-[10px] tracking-wide text-slate-400">
-              AI APPLICATION VERIFICATION
-            </p>
-          </div>
+        {/* MOBILE CLOSE BUTTON */}
+
+        <button
+          type="button"
+          aria-label="Close navigation"
+          onClick={onClose}
+          className="absolute right-3 top-3 rounded-lg p-2 text-slate-400 transition hover:bg-white/10 hover:text-white lg:hidden"
+        >
+          <X size={20} />
+        </button>
+
+        {/* BRAND */}
+
+        <div className="mb-10 px-2 pt-7 lg:pt-0">
+
+          <NavLink
+            to="/dashboard"
+            onClick={onClose}
+            className="flex items-center gap-3"
+          >
+
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-400 text-blue-950">
+              <ScanLine size={26} strokeWidth={2.2} />
+            </div>
+
+            <div>
+
+              <h1 className="text-base font-extrabold tracking-tight">
+                ONE PAGE
+                <span className="text-teal-400"> SHORT</span>
+              </h1>
+
+              <p className="mt-1 text-[10px] tracking-wide text-slate-400">
+                AI APPLICATION VERIFICATION
+              </p>
+
+            </div>
+
+          </NavLink>
 
         </div>
 
-      </div>
-
-      {/* Workspace */}
-      <p className="mb-4 px-3 text-[11px] font-semibold uppercase tracking-widest text-slate-500">
-        Workspace
-      </p>
-
-      <nav className="flex flex-col gap-2">
-
-        {menuItems.map((item) => {
-          const Icon = item.icon
-
-          return (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              end={item.path === '/'}
-              className={({ isActive }) =>
-                `group relative flex items-center gap-3 rounded-xl px-4 py-3.5 text-sm font-medium transition-all duration-200 ${
-                  isActive
-                    ? 'bg-teal-400/10 text-teal-300'
-                    : 'text-slate-400 hover:bg-white/5 hover:text-white'
-                }`
-              }
-            >
-
-              {({ isActive }) => (
-                <>
-                  {isActive && (
-                    <span className="absolute left-0 h-7 w-1 rounded-r-full bg-teal-400" />
-                  )}
-
-                  <Icon size={20} strokeWidth={1.8} />
-
-                  <span className="flex-1">
-                    {item.label}
-                  </span>
-
-                  {isActive && (
-                    <ChevronRight size={15} />
-                  )}
-                </>
-              )}
-
-            </NavLink>
-          )
-        })}
-
-      </nav>
-
-      {/* Support Section */}
-      <div className="mt-9">
+        {/* WORKSPACE */}
 
         <p className="mb-4 px-3 text-[11px] font-semibold uppercase tracking-widest text-slate-500">
-          Preferences
+          Workspace
         </p>
 
-        <div className="space-y-2">
+        <nav className="flex flex-col gap-2">
 
-          <button
-            disabled
-            title="Coming soon"
-            className="flex w-full items-center gap-3 rounded-xl px-4 py-3.5 text-sm font-medium text-slate-400 opacity-60"
-          >
-            <Settings size={20} strokeWidth={1.8} />
-            Settings
-          </button>
+          {menuItems.map((item) => {
 
-          <button
-            disabled
-            title="Coming soon"
-            className="flex w-full items-center gap-3 rounded-xl px-4 py-3.5 text-sm font-medium text-slate-400 opacity-60"
-          >
-            <HelpCircle size={20} strokeWidth={1.8} />
-            Help & Support
-          </button>
+            const Icon = item.icon
 
-        </div>
+            return (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                onClick={onClose}
+                end
+                className={({ isActive }) =>
+                  `group relative flex items-center gap-3 rounded-xl px-4 py-3.5 text-sm font-medium transition-all duration-200 ${
+                    isActive
+                      ? 'bg-teal-400/10 text-teal-300'
+                      : 'text-slate-400 hover:bg-white/5 hover:text-white'
+                  }`
+                }
+              >
 
-      </div>
+                {({ isActive }) => (
+                  <>
 
-      {/* Bottom Section */}
-      <div className="mt-auto pt-8">
+                    {isActive && (
+                      <span className="absolute left-0 h-7 w-1 rounded-r-full bg-teal-400" />
+                    )}
 
-        {/* AI Information Card */}
-        <div className="mb-5 rounded-2xl border border-teal-400/10 bg-teal-400/5 p-4">
+                    <Icon size={20} strokeWidth={1.8} />
 
-          <div className="flex items-center gap-2 text-teal-300">
-            <ShieldCheck size={18} />
+                    <span className="flex-1">
+                      {item.label}
+                    </span>
 
-            <h3 className="text-xs font-bold">
-              Smart Verification
-            </h3>
-          </div>
+                    {isActive && (
+                      <ChevronRight size={15} />
+                    )}
 
-          <p className="mt-3 text-xs leading-5 text-slate-400">
-            Detect application deficiencies before they become
-            missed opportunities.
+                  </>
+                )}
+
+              </NavLink>
+            )
+
+          })}
+
+        </nav>
+
+        {/* PREFERENCES */}
+
+        <div className="mt-9">
+
+          <p className="mb-4 px-3 text-[11px] font-semibold uppercase tracking-widest text-slate-500">
+            Preferences
           </p>
 
+          <nav className="flex flex-col gap-2">
+
+            {preferenceItems.map((item) => {
+
+              const Icon = item.icon
+
+              return (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  onClick={onClose}
+                  end
+                  className={({ isActive }) =>
+                    `group relative flex items-center gap-3 rounded-xl px-4 py-3.5 text-sm font-medium transition-all duration-200 ${
+                      isActive
+                        ? 'bg-teal-400/10 text-teal-300'
+                        : 'text-slate-400 hover:bg-white/5 hover:text-white'
+                    }`
+                  }
+                >
+
+                  {({ isActive }) => (
+                    <>
+
+                      {isActive && (
+                        <span className="absolute left-0 h-7 w-1 rounded-r-full bg-teal-400" />
+                      )}
+
+                      <Icon size={20} strokeWidth={1.8} />
+
+                      <span className="flex-1">
+                        {item.label}
+                      </span>
+
+                      {isActive && (
+                        <ChevronRight size={15} />
+                      )}
+
+                    </>
+                  )}
+
+                </NavLink>
+              )
+
+            })}
+
+          </nav>
+
         </div>
 
-        {/* Applicant Profile */}
-        <div className="flex items-center gap-3 border-t border-white/10 px-2 pt-5">
+        {/* BOTTOM SECTION */}
 
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-400/10 text-teal-300">
-            <UserRound size={21} />
-          </div>
+        <div className="mt-auto pt-8">
 
-          <div className="flex-1">
-            <h4 className="text-sm font-semibold text-white">
-              Applicant
-            </h4>
 
-            <p className="mt-1 text-xs text-slate-500">
-              Personal Workspace
-            </p>
+          {/* LOGGED-IN USER */}
+
+          <div className="flex items-center gap-3 border-t border-white/10 px-2 pt-5">
+
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-teal-400/10 text-teal-300">
+
+              {user?.name ? (
+                <span className="text-lg font-bold">
+                  {user.name.charAt(0).toUpperCase()}
+                </span>
+              ) : (
+                <UserRound size={21} />
+              )}
+
+            </div>
+
+            <div className="min-w-0 flex-1">
+
+              <h4
+                className="truncate text-sm font-semibold text-white"
+                title={user?.name}
+              >
+                {user?.name || 'Applicant'}
+              </h4>
+
+              <p
+                className="mt-1 truncate text-xs text-slate-400"
+                title={user?.email}
+              >
+                {user?.email || 'Personal Workspace'}
+              </p>
+
+              <span className="mt-2 inline-flex items-center gap-1.5 text-[10px] text-teal-300">
+
+                <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
+
+                Demo Session
+
+              </span>
+
+            </div>
+
           </div>
 
         </div>
 
-      </div>
+      </aside>
 
-    </aside>
+    </>
   )
 }
 

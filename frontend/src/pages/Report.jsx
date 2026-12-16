@@ -36,8 +36,6 @@ function Report({ documents, notificationFile }) {
     (type) => documents[type]
   ).length
 
-  const notUploadedCount =
-    documentTypes.length - uploadedCount
 
   const canDownload =
     Boolean(notificationFile) && uploadedCount > 0
@@ -48,12 +46,7 @@ function Report({ documents, notificationFile }) {
     year: 'numeric',
   })
 
-  const steps = [
-    'Notification',
-    'Documents',
-    'Verification',
-    'Report',
-  ]
+ 
 
   // Generate PDF report
   const downloadReport = () => {
@@ -81,7 +74,7 @@ function Report({ documents, notificationFile }) {
     )
 
     doc.setFontSize(12)
-    doc.text('Application Document Checklist', 15, 36)
+    doc.text('Preliminary Application Report', 15, 36)
 
     // Report Information
     doc.setTextColor(15, 23, 42)
@@ -102,24 +95,32 @@ function Report({ documents, notificationFile }) {
     const summaryY = 65 + notificationLines.length * 5 + 8
 
     // Summary Table
-    autoTable(doc, {
-      startY: summaryY,
+    // Summary Table
+autoTable(doc, {
+  startY: summaryY,
 
-      head: [
-        [
-          'Documents Uploaded',
-          'Not Uploaded',
-          'AI Analysis',
-        ],
-      ],
+  margin: {
+    top: 15,
+    right: 15,
+    bottom: 25,
+    left: 15,
+  },
 
-      body: [
-        [
-          String(uploadedCount),
-          String(notUploadedCount),
-          'Pending',
-        ],
-      ],
+  head: [
+  [
+    'Documents Uploaded',
+    'Deficiencies Detected',
+    'AI Analysis',
+  ],
+],
+
+body: [
+  [
+    String(uploadedCount),
+    'Pending',
+    'Pending',
+  ],
+],
 
       theme: 'grid',
 
@@ -144,12 +145,18 @@ function Report({ documents, notificationFile }) {
     doc.text('Document Details', 15, nextY)
 
     autoTable(doc, {
-      startY: nextY + 5,
+  startY: nextY + 5,
 
-      head: [
-        ['Document Type', 'File Name', 'Status'],
-      ],
+  margin: {
+    top: 15,
+    right: 15,
+    bottom: 25,
+    left: 15,
+  },
 
+  head: [
+    ['Document Type', 'File Name', 'Status'],
+  ],
       body: documentTypes.map((type) => [
         type,
         documents[type]?.name || '-',
@@ -250,7 +257,7 @@ function Report({ documents, notificationFile }) {
       doc.setTextColor(100, 116, 139)
 
       doc.text(
-        'ONE PAGE SHORT | Frontend Checklist',
+        'ONE PAGE SHORT | Preliminary Report',
         15,
         pageHeight - 10
       )
@@ -263,7 +270,7 @@ function Report({ documents, notificationFile }) {
       )
     }
 
-    doc.save('ONE_PAGE_SHORT_Application_Report.pdf')
+   doc.save('ONE_PAGE_SHORT_Preliminary_Report.pdf')
   }
 
   // Print only the report content
@@ -324,7 +331,7 @@ function Report({ documents, notificationFile }) {
           </div>
 
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900">
-            Application Report
+           Preliminary Application Report
           </h1>
 
           <p className="mt-3 text-sm text-slate-500">
@@ -357,58 +364,7 @@ function Report({ documents, notificationFile }) {
 
       </section>
 
-      {/* Progress Tracker */}
-      <section className="no-print rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-
-        <div className="grid grid-cols-4 gap-2">
-
-          {steps.map((step, index) => {
-
-            const completed =
-              (index === 0 && Boolean(notificationFile)) ||
-              (index === 1 && uploadedCount > 0)
-
-            return (
-              <div key={step} className="relative text-center">
-
-                {index < steps.length - 1 && (
-                  <div className="absolute left-[60%] top-5 h-0.5 w-[80%] bg-slate-200" />
-                )}
-
-                <div
-                  className={`relative z-10 mx-auto flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold ${
-                    index === 3
-                      ? 'bg-teal-600 text-white shadow-md'
-                      : completed
-                      ? 'bg-teal-100 text-teal-700'
-                      : 'bg-slate-100 text-slate-400'
-                  }`}
-                >
-                  {completed ? (
-                    <CheckCircle2 size={21} />
-                  ) : (
-                    index + 1
-                  )}
-                </div>
-
-                <p
-                  className={`mt-3 text-xs font-semibold ${
-                    index === 3 || completed
-                      ? 'text-teal-700'
-                      : 'text-slate-400'
-                  }`}
-                >
-                  {step}
-                </p>
-
-              </div>
-            )
-          })}
-
-        </div>
-
-      </section>
-
+     
       {/* Incomplete Report Warning */}
       {!canDownload && (
         <section className="no-print flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-5">
@@ -484,7 +440,7 @@ function Report({ documents, notificationFile }) {
               </div>
 
               <h3 className="mt-7 text-2xl font-bold">
-                Application Document Checklist
+                Preliminary Application Report
               </h3>
 
               <p className="mt-2 text-sm text-blue-100">
@@ -558,11 +514,11 @@ function Report({ documents, notificationFile }) {
                   color: 'bg-teal-50 text-teal-700',
                 },
                 {
-                  title: 'Not Uploaded',
-                  value: notUploadedCount,
-                  icon: FileText,
-                  color: 'bg-slate-100 text-slate-600',
-                },
+  title: 'Deficiencies Detected',
+  value: '—',
+  icon: AlertTriangle,
+  color: 'bg-amber-50 text-amber-700',
+},
                 {
                   title: 'Notification',
                   value: notificationFile
@@ -830,32 +786,35 @@ function Report({ documents, notificationFile }) {
             </p>
 
           </section>
+{/* Important Disclaimer */}
+<section className="report-section rounded-xl border border-amber-200 bg-amber-50 p-5">
 
-          {/* Disclaimer */}
-          <section className="report-section flex items-start gap-4 rounded-xl border border-amber-200 bg-amber-50 p-5">
+  <div className="flex items-start gap-3">
 
-            <AlertTriangle
-              size={23}
-              className="shrink-0 text-amber-600"
-            />
+    <AlertTriangle
+      size={22}
+      className="mt-0.5 shrink-0 text-amber-600"
+    />
 
-            <div>
+    <div>
 
-              <h3 className="text-sm font-bold text-amber-900">
-                Important Disclaimer
-              </h3>
+      <h3 className="text-sm font-bold text-amber-900">
+        Important Disclaimer
+      </h3>
 
-              <p className="mt-2 text-xs leading-6 text-amber-800">
-                This report reflects file selection status only.
-                It does not confirm document authenticity,
-                eligibility, correctness or application acceptance.
-                Always cross-check the official notification
-                before final submission.
-              </p>
+      <p className="mt-2 text-xs leading-6 text-amber-800">
+        This preliminary report reflects the selected
+        documents only. AI verification has not yet been
+        performed. Always cross-check the official
+        notification before submitting your application.
+        This report does not guarantee application acceptance.
+      </p>
 
-            </div>
+    </div>
 
-          </section>
+  </div>
+
+</section>
 
           {/* Report Footer */}
           <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-6 text-xs text-slate-400">
@@ -882,7 +841,7 @@ function Report({ documents, notificationFile }) {
         </button>
 
         <button
-          onClick={() => navigate('/')}
+          onClick={() => navigate('/dashboard')}
           className="flex items-center gap-2 rounded-xl bg-blue-950 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-900"
         >
           <LayoutDashboard size={18} />

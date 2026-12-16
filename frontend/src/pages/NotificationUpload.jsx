@@ -96,12 +96,7 @@ function NotificationUpload({ file, setFile }) {
     setTimeout(() => URL.revokeObjectURL(url), 60000)
   }
 
-  const steps = [
-    'Notification',
-    'Documents',
-    'Verification',
-    'Report',
-  ]
+  
 
   const analysisFeatures = [
     {
@@ -153,47 +148,7 @@ function NotificationUpload({ file, setFile }) {
 
       </section>
 
-      {/* Progress Tracker */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-
-        <div className="grid grid-cols-4 gap-2">
-
-          {steps.map((step, index) => (
-
-            <div key={step} className="relative text-center">
-
-              {index < steps.length - 1 && (
-                <div className="absolute left-[60%] top-5 h-0.5 w-[80%] bg-slate-200" />
-              )}
-
-              <div
-                className={`relative z-10 mx-auto flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold ${
-                  index === 0
-                    ? 'bg-teal-600 text-white shadow-md'
-                    : 'bg-slate-100 text-slate-400'
-                }`}
-              >
-                {index + 1}
-              </div>
-
-              <p
-                className={`mt-3 text-xs font-semibold ${
-                  index === 0
-                    ? 'text-teal-700'
-                    : 'text-slate-400'
-                }`}
-              >
-                {step}
-              </p>
-
-            </div>
-
-          ))}
-
-        </div>
-
-      </section>
-
+      
       {/* Main Content */}
       <section className="grid items-start gap-6 xl:grid-cols-3">
 
@@ -367,14 +322,13 @@ function NotificationUpload({ file, setFile }) {
             <div>
 
               <h3 className="text-sm font-bold text-blue-900">
-                Before you continue
-              </h3>
+  Upload Guidelines
+</h3>
 
-              <p className="mt-1 text-xs leading-6 text-blue-800">
-                Make sure you select the complete official notification,
-                including eligibility criteria, document requirements
-                and application instructions.
-              </p>
+<p className="mt-1 text-xs leading-6 text-blue-800">
+  Select the complete official notification, including
+  all pages and application instructions.
+</p>
 
             </div>
 
@@ -384,11 +338,11 @@ function NotificationUpload({ file, setFile }) {
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-6">
 
             <button
-              onClick={() => navigate('/')}
+             onClick={() => navigate('/dashboard')}
               className="flex items-center gap-2 rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-100"
             >
               <ArrowLeft size={18} />
-              Back
+Back to Dashboard
             </button>
 
             <button
@@ -414,13 +368,13 @@ function NotificationUpload({ file, setFile }) {
             </div>
 
             <h2 className="mt-4 text-lg font-bold text-slate-900">
-              What will AI analyse?
-            </h2>
+  Notification Analysis
+</h2>
 
-            <p className="mt-2 text-xs leading-6 text-slate-500">
-              Once AI verification is connected, the system will
-              extract important requirements from your notification.
-            </p>
+<p className="mt-2 text-xs leading-6 text-slate-500">
+  Key application requirements to be reviewed during
+  the verification process.
+</p>
 
             <div className="mt-6 space-y-5">
 
@@ -458,22 +412,7 @@ function NotificationUpload({ file, setFile }) {
 
           </div>
 
-          {/* Status Card */}
-          <div className="rounded-2xl bg-gradient-to-br from-blue-950 to-teal-800 p-6 text-white">
-
-            <ShieldCheck size={30} className="text-teal-300" />
-
-            <h3 className="mt-4 text-base font-bold">
-              Requirement-Based Verification
-            </h3>
-
-            <p className="mt-3 text-xs leading-6 text-blue-100">
-              The planned verification system will compare your
-              application documents against the requirements of
-              your selected official notification.
-            </p>
-
-          </div>
+          
 
         </div>
 

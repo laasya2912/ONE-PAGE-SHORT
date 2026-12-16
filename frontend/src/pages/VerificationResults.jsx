@@ -38,14 +38,9 @@ function VerificationResults({ documents, notificationFile }) {
     (type) => documents[type]
   ).length
 
-  const notUploadedCount = documentTypes.length - uploadedCount
+  
 
-  const steps = [
-    'Notification',
-    'Documents',
-    'Verification',
-    'Report',
-  ]
+  
 
   const filteredDocuments = documentTypes.filter((type) => {
     if (filter === 'Uploaded') {
@@ -122,63 +117,7 @@ function VerificationResults({ documents, notificationFile }) {
 
       </section>
 
-      {/* Progress Tracker */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-
-        <div className="grid grid-cols-4 gap-2">
-
-          {steps.map((step, index) => {
-
-            const completed =
-              (index === 0 && Boolean(notificationFile)) ||
-              (index === 1 && uploadedCount > 0)
-
-            return (
-              <div key={step} className="relative text-center">
-
-                {index < steps.length - 1 && (
-                  <div
-                    className={`absolute left-[60%] top-5 h-0.5 w-[80%] ${
-                      completed
-                        ? 'bg-teal-300'
-                        : 'bg-slate-200'
-                    }`}
-                  />
-                )}
-
-                <div
-                  className={`relative z-10 mx-auto flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold ${
-                    index === 2
-                      ? 'bg-teal-600 text-white shadow-md'
-                      : completed
-                      ? 'bg-teal-100 text-teal-700'
-                      : 'bg-slate-100 text-slate-400'
-                  }`}
-                >
-                  {completed ? (
-                    <CheckCircle2 size={21} />
-                  ) : (
-                    index + 1
-                  )}
-                </div>
-
-                <p
-                  className={`mt-3 text-xs font-semibold ${
-                    index === 2 || completed
-                      ? 'text-teal-700'
-                      : 'text-slate-400'
-                  }`}
-                >
-                  {step}
-                </p>
-
-              </div>
-            )
-          })}
-
-        </div>
-
-      </section>
+      
 
       {/* Verification Status Banner */}
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-950 via-blue-900 to-teal-800 p-8 text-white shadow-lg">
@@ -198,11 +137,11 @@ function VerificationResults({ documents, notificationFile }) {
               Your Application Review
             </h2>
 
-            <p className="mt-3 text-sm leading-7 text-blue-100">
-              Review your selected files below. AI-powered eligibility
-              checks, document validation and deficiency detection
-              will be available after system integration.
-            </p>
+           <p className="mt-3 text-sm leading-7 text-blue-100">
+  Review your application documents, eligibility requirements
+  and potential deficiencies before final submission.
+  Your application is awaiting verification.
+</p>
 
           </div>
 
@@ -246,31 +185,30 @@ function VerificationResults({ documents, notificationFile }) {
 
         </div>
 
-        {/* Not Uploaded */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+       {/* Deficiencies Detected */}
+<div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
 
-          <div className="flex items-center justify-between gap-3">
+  <div className="flex items-center justify-between gap-3">
 
-            <p className="text-sm font-semibold text-slate-500">
-              Not Uploaded
-            </p>
+    <p className="text-sm font-semibold text-slate-500">
+      Deficiencies Detected
+    </p>
 
-            <div className="rounded-xl bg-amber-50 p-3 text-amber-700">
-              <AlertCircle size={22} />
-            </div>
+    <div className="rounded-xl bg-amber-50 p-3 text-amber-700">
+      <AlertCircle size={22} />
+    </div>
 
-          </div>
+  </div>
 
-          <h2 className="mt-5 text-3xl font-bold text-slate-900">
-            {notUploadedCount}
-          </h2>
+  <h2 className="mt-5 text-3xl font-bold text-slate-900">
+    —
+  </h2>
 
-          <p className="mt-2 text-xs text-slate-500">
-            Unfilled document categories
-          </p>
+  <p className="mt-2 text-xs text-slate-500">
+    Awaiting verification
+  </p>
 
-        </div>
-
+</div>
         {/* Notification Status */}
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
 
@@ -534,8 +472,8 @@ function VerificationResults({ documents, notificationFile }) {
             </h2>
 
             <p className="mt-1 text-xs text-slate-500">
-              Planned automated verification checks
-            </p>
+  Application requirements and document validation
+</p>
 
           </div>
 
@@ -574,9 +512,6 @@ function VerificationResults({ documents, notificationFile }) {
                   {analysis.description}
                 </p>
 
-                <div className="mt-5 border-t border-slate-100 pt-4 text-xs text-slate-400">
-                  Awaiting AI integration
-                </div>
 
               </div>
             )
@@ -660,30 +595,29 @@ function VerificationResults({ documents, notificationFile }) {
 
       </section>
 
-      {/* Important Notice */}
-      <section className="flex items-start gap-4 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+     {/* Verification Disclaimer */}
+<div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4">
 
-        <AlertTriangle
-          size={23}
-          className="mt-1 shrink-0 text-amber-600"
-        />
+  <AlertTriangle
+    size={20}
+    className="mt-0.5 shrink-0 text-amber-600"
+  />
 
-        <div>
+  <div>
 
-          <h3 className="text-sm font-bold text-amber-900">
-            Important Notice
-          </h3>
+    <h3 className="text-sm font-bold text-amber-900">
+      Important Notice
+    </h3>
 
-          <p className="mt-2 text-xs leading-6 text-amber-800">
-            This frontend preview displays file selection status only.
-            Document authenticity, eligibility, correctness and
-            application deficiencies have not yet been verified.
-            Always refer to the official notification before submission.
-          </p>
+    <p className="mt-1 text-xs leading-6 text-amber-800">
+      Always cross-check your application with the official
+      notification. Verification findings are advisory and
+      do not guarantee application acceptance.
+    </p>
 
-        </div>
+  </div>
 
-      </section>
+</div>
 
       {/* Navigation */}
       <section className="flex flex-wrap items-center justify-between gap-4">
@@ -701,7 +635,7 @@ function VerificationResults({ documents, notificationFile }) {
           disabled={!notificationFile || uploadedCount === 0}
           className="flex items-center gap-2 rounded-xl bg-blue-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-900 disabled:cursor-not-allowed disabled:bg-slate-300"
         >
-          View Report
+          View Preliminary Report
           <ArrowRight size={18} />
         </button>
 
